@@ -13,6 +13,8 @@ public class SlashGameManager : MonoBehaviour
     public int round = 1;
     public int killsPerRound = 4;              // så många bollar för att nå nästa runda
     public bool isGameActive = true;
+    public bool freezeOnGameOver = true;       // XR-versionen fryser inte (då stannar även kontrollerna)
+    public string restartHint = "Press R to play again";
 
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI livesText;
@@ -73,10 +75,17 @@ public class SlashGameManager : MonoBehaviour
     void GameOver()
     {
         isGameActive = false;
-        gameOverText.text = "GAME OVER\nPoints: " + score + "\nPress R to play again";
+        gameOverText.text = "GAME OVER\nPoints: " + score + "\n" + restartHint;
         gameOverText.gameObject.SetActive(true);
-        Time.timeScale = 0;   // frys spelet
+        if (freezeOnGameOver) Time.timeScale = 0;   // frys spelet (bara desktop)
         if (music != null) music.volume *= 0.3f; // sänk musiken vid game over
+    }
+
+    // XR-tillägg: anropas av Restart-knappen på 3D-skylten
+    public void RestartGame()
+    {
+        Debug.Log("Restart-knappen trycktes");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     void UpdateUI()

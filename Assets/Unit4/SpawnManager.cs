@@ -16,7 +16,9 @@ public class SpawnManager : MonoBehaviour
 
     void Start()
     {
-        focalPoint = GameObject.Find("Focal Point").transform;
+        // XR-versionen har ingen Focal Point: då kommer bollarna framifrån sett från XR-kameran
+        GameObject fp = GameObject.Find("Focal Point");
+        focalPoint = fp != null ? fp.transform : Camera.main.transform;
         game = SlashGameManager.instance;
     }
 
