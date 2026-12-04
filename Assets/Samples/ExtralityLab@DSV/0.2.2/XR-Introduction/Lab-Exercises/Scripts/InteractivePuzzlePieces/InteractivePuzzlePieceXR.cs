@@ -20,6 +20,8 @@ public abstract class BaseInteractivePuzzlePieceXR : MonoBehaviour
 
     bool m_IsControllable;
 
+    public bool esp32Controlled = false; // Satt av WebSocketClientExample när ESP32-knappen trycks
+
     public bool activateState = false; // Activates the object
     public bool playOneTimeActivateAudio = false; // Audio for one-time activation audio
     public bool playOneTimeDeactivateAudio = false; // Audio for one-time deactivation audio
@@ -29,7 +31,7 @@ public abstract class BaseInteractivePuzzlePieceXR : MonoBehaviour
         if (m_IsControllable)
         {
             //if(Input.GetKey(interactKey))
-             if(interactActionReference.action.IsPressed())
+             if(interactActionReference.action.IsPressed() || esp32Controlled) //Unity-input eller WebSocket-input
             {
                 activateState = true;
             }
@@ -44,6 +46,12 @@ public abstract class BaseInteractivePuzzlePieceXR : MonoBehaviour
              if(interactActionReference.action.WasReleasedThisFrame())
             {
                 playOneTimeDeactivateAudio = true;
+                activateState = false;
+            }
+
+            // Släpp flipperarmen när varken tangent eller ESP32-knapp hålls nere
+            if (!interactActionReference.action.IsPressed() && !esp32Controlled)
+            {
                 activateState = false;
             }
         }
