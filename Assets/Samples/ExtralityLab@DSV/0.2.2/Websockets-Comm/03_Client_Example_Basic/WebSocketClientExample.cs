@@ -17,6 +17,8 @@ public class WebSocketClientExample : MonoBehaviour
     [Range(0, 255)]
     public int ledIntensity = 0;
 
+    public FlipperXR flipper; // Dra in FlipperXR från scenen i Inspector
+
     async void Start()
     {
         websocket = new WebSocket("ws://" + serverIP + ":" + serverPort);
@@ -124,13 +126,23 @@ public class WebSocketClientExample : MonoBehaviour
         if(msg.Contains("button")) {
             if(valueParsed == "1") 
             {
-                //do something if button pressed
                 Debug.Log("ESP32 Button Pressed");
+                if (flipper != null)
+                {
+                    flipper.esp32Controlled = true;
+                    flipper.puzzleAudioSource.PlayOneShot(flipper.activateSound); //Aktiveringsljud
+                    Debug.Log("Flipper Activated via WebSocket");
+                }
             }
             if(valueParsed == "0") 
             {
-                //do something if button released
                 Debug.Log("ESP32 Button Released");
+                if (flipper != null)
+                {
+                    flipper.esp32Controlled = false;
+                    flipper.puzzleAudioSource.PlayOneShot(flipper.deactivateSound); //Avaktiveringsljud
+                    Debug.Log("Flipper Deactivated via WebSocket");
+                }
             }
 
         }
