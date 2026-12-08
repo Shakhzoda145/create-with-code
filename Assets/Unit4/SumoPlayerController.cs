@@ -145,7 +145,8 @@ public class SumoPlayerController : MonoBehaviour
     }
 
     // Slash-tillägg: förstör alla fiender i ett klot runt spelaren (lite framåt)
-    void Slash()
+    // Tangible-tillägg: public så att ESP32-knappen kan anropa den
+    public void Slash()
     {
         if (sword != null) sword.Swing();
         if (playerAudio != null && slashSound != null) playerAudio.PlayOneShot(slashSound);

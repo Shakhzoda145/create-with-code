@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class SlashGameManager : MonoBehaviour
 {
     public static SlashGameManager instance;   // så att andra skript lätt hittar den
+    public static event System.Action<int> OnPlayerHit;   // Tangible-tillägg: skickar liv kvar (t.ex. till ESP32)
 
     public int lives = 3;
     public int score = 0;
@@ -70,6 +71,7 @@ public class SlashGameManager : MonoBehaviour
             GameOver();
         }
         UpdateUI();
+        OnPlayerHit?.Invoke(lives);
     }
 
     void GameOver()

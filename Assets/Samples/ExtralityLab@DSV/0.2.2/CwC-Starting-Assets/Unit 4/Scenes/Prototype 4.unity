@@ -19383,6 +19383,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1584014724}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1591307102
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1591307104}
+  - component: {fileID: 1591307103}
+  m_Layer: 0
+  m_Name: ESP32 Tangible Client
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1591307103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591307102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 577bc0df8b216d7469960c59bdca79d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CowboyTangibleClient
+  serverIP: 10.138.76.198
+  serverPort: 8081
+  player: {fileID: 305826220}
+  blinkCount: 3
+  blinkTime: 0.15
+--- !u!4 &1591307104
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591307102}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1605010203
 GameObject:
   m_ObjectHideFlags: 0
@@ -25332,6 +25381,8 @@ MonoBehaviour:
   round: 1
   killsPerRound: 4
   isGameActive: 1
+  freezeOnGameOver: 1
+  restartHint: Press R to play again
   scoreText: {fileID: 1002531860}
   livesText: {fileID: 689705258}
   roundText: {fileID: 587099445}
@@ -25532,3 +25583,4 @@ SceneRoots:
   - {fileID: 2147277665}
   - {fileID: 2131175263}
   - {fileID: 2113541563}
+  - {fileID: 1591307104}
